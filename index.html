@@ -12,6 +12,10 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: Arial, sans-serif;
       background-color: #f5f7fa;
@@ -112,12 +116,21 @@
       gap: 15px;
     }
 
+    label {
+      font-weight: bold;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
     input, textarea {
       width: 100%;
       padding: 14px;
       border: none;
       border-radius: 8px;
       font-size: 16px;
+      font-family: Arial, sans-serif;
     }
 
     textarea {
@@ -155,6 +168,10 @@
 
       header p {
         font-size: 18px;
+      }
+
+      .contact {
+        padding: 30px 20px;
       }
     }
   </style>
@@ -222,11 +239,26 @@
     <div class="contact">
       <h2>Cuéntame sobre tu proyecto</h2>
 
-      <form id="contactForm">
-        <input type="text" id="nombre" placeholder="Tu nombre" required />
-        <input type="email" id="email" placeholder="Tu correo electrónico" required />
-        <input type="text" id="asunto" placeholder="Asunto del proyecto" required />
-        <textarea id="mensaje" placeholder="Describe brevemente lo que necesitas" required></textarea>
+      <form action="https://formspree.io/f/xzdlkekd" method="POST">
+        <label>
+          Tu nombre:
+          <input type="text" name="nombre" placeholder="Escribe tu nombre" required />
+        </label>
+
+        <label>
+          Tu correo electrónico:
+          <input type="email" name="email" placeholder="Escribe tu correo electrónico" required />
+        </label>
+
+        <label>
+          Asunto del proyecto:
+          <input type="text" name="asunto" placeholder="Ejemplo: Página web para mi negocio" required />
+        </label>
+
+        <label>
+          Tu mensaje:
+          <textarea name="message" placeholder="Describe brevemente lo que necesitas" required></textarea>
+        </label>
 
         <button type="submit">Enviar mensaje</button>
       </form>
@@ -236,33 +268,6 @@
   <footer>
     <p>© 2026 Carlos Salazar | Programador Freelance</p>
   </footer>
-
-  <script>
-    const form = document.getElementById("contactForm");
-
-    form.addEventListener("submit", function(event) {
-      event.preventDefault();
-
-      const nombre = document.getElementById("nombre").value;
-      const email = document.getElementById("email").value;
-      const asunto = document.getElementById("asunto").value;
-      const mensaje = document.getElementById("mensaje").value;
-
-      const correoDestino = "telcash@hotmail.com";
-
-      const cuerpoMensaje =
-        "Nombre: " + nombre + "%0D%0A" +
-        "Correo: " + email + "%0D%0A%0D%0A" +
-        "Mensaje:%0D%0A" + mensaje;
-
-      const enlaceCorreo =
-        "mailto:" + correoDestino +
-        "?subject=" + encodeURIComponent(asunto) +
-        "&body=" + cuerpoMensaje;
-
-      window.location.href = enlaceCorreo;
-    });
-  </script>
 
 </body>
 </html>
